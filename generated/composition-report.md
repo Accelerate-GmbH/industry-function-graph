@@ -109,19 +109,21 @@ Where the classification and the ecosystem do not yet meet.
 
 Either genuine ends of a chain, or downstream use cases nobody has written down.
 
-- `age-threshold-verification` provides **Age threshold established**
+- `age-restricted-sale` provides **Restricted sale permitted**
 - `credential-recovery-reidentification` provides **Access granted**
 - `due-diligence-refresh` provides **KYC attestation current**
 - `employment-engagement` provides **Employment relationship open**
 - `legal-capacity-reidentification` provides **Legal capacity established**
 - `patient-record-matching` provides **Patient record linked**
 - `public-service-access` provides **Access granted**
+- `statutory-identification-recording` provides **Statutory identification recorded**
 - `supplier-qualification` provides **Supplier qualified**
 - `tertiary-admission` provides **Tertiary enrolment established**
 
 ### Use case patterns with no implementation
 
-None: every pattern has at least one flow.
+- `age-restricted-sale`
+- `statutory-identification-recording`
 
 ### Value stream stages with no use case
 

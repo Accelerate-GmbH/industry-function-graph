@@ -21,3 +21,5 @@ public-service-access,entitlement-evidence,service-entitlement-evidence-held,sub
 supplier-qualification,qualified,supplier-qualified,organisation,,yes,,
 supplier-qualification,qualification-record,supplier-qualification-evidence-held,organisation,supplier-qualification-record,no,,
 eid-issuance,date-of-birth,age-evidence-available,subject,eid-credential,no,,"The e-ID carries the date of birth, so it is one source of age evidence; an age attestation for a suitable threshold is another."
+age-restricted-sale,sale,restricted-sale-permitted,subject,,yes,,
+statutory-identification-recording,record,statutory-identification-recorded,subject,,yes,,

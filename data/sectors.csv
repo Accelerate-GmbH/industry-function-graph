@@ -27,8 +27,10 @@ ISIC-30,division,30,Manufacture of other transport equipment,ISIC-C,,verified,NA
 ISIC-3030,class,3030,Manufacture of air and spacecraft and related machinery,ISIC-30,,verified,
 ISIC-47,division,47,Retail trade,ISIC-G,47,verified,
 ISIC-4711,class,4711,"Non-specialized retail sale with food, beverages or tobacco predominating",ISIC-47,,verified,
+ISIC-55,division,55,Accommodation,ISIC-I,55,provisional,Title not yet checked against the ISIC Rev. 5 publication. NACE alignment asserted: the division is in the NOGA 2025 subset used to cross-check.
 ISIC-56,division,56,Food and beverage service activities,ISIC-I,,verified,NACE alignment not asserted: this division is absent from the NOGA 2025 subset used to cross-check.
 ISIC-5610,class,5610,Restaurants and mobile food service activities,ISIC-56,,verified,
+ISIC-61,division,61,Telecommunications,ISIC-K,61,provisional,Title not yet checked against the ISIC Rev. 5 publication; NOGA 2025 spells it Telecommunication. NACE alignment asserted: the division is in the NOGA 2025 subset used to cross-check.
 ISIC-62,division,62,"Computer programming, consultancy and related activities",ISIC-K,,verified,NACE alignment not asserted: this division is absent from the NOGA 2025 subset used to cross-check.
 ISIC-64,division,64,"Financial service activities, except insurance and pension funding",ISIC-L,64,verified,
 ISIC-6419,class,6419,Other monetary intermediation,ISIC-64,,verified,Covers deposit-taking retail and commercial banking.
