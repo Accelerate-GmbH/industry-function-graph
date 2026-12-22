@@ -71,7 +71,7 @@ A relying party checks presented evidence of an education or training qualificat
 
 ### Conformity evidence verification
 
-A relying party evaluates an organisation's presented conformity evidence and establishes, under the policy that applies to the interaction, that the required certification is present and current and its issuer recognised. The identifier is kept for stability.
+A relying party evaluates an organisation's presented conformity evidence and establishes, under the policy that applies to the interaction, that the required certification is present and current and its issuer recognised.
 
 - Requires: Conformity evidence available (organisation)
 - Provides: **Conformity evidence verified (organisation)**

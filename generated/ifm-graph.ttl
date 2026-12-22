@@ -976,14 +976,14 @@ cond:accreditation-evidence-available
     skos:inScheme scheme:ifm-conditions ;
     skos:topConceptOf scheme:ifm-conditions ;
     skos:prefLabel "Conformity evidence available"@en ;
-    skos:definition "Evidence that an organisation, product or process fulfils specified requirements can be presented and checked, such as a certificate issued by a certification body or a competent authority (ISO/IEC 17000:2020, 7.6). The accreditation of the certification body (7.7) is a separate fact about that body, resolved through the trust anchor. The identifier is kept for stability."@en ;
+    skos:definition "Evidence that an organisation, product or process fulfils specified requirements can be presented and checked, such as a certificate issued by a certification body or a competent authority (ISO/IEC 17000:2020, 7.6). The accreditation of the certification body (7.7) is a separate fact about that body, resolved through the trust anchor."@en ;
     skos:narrower cond:supplier-accreditation-held .
 
 cond:supplier-accreditation-held
     a ifm:EvidenceCondition, skos:Concept ;
     skos:inScheme scheme:ifm-conditions ;
     skos:prefLabel "Supplier certification held"@en ;
-    skos:definition "The supplier holds current certificates of conformity, such as ISO 9001 or a GMP certificate, in verifiable form. The identifier is kept for stability."@en ;
+    skos:definition "The supplier holds current certificates of conformity, such as ISO 9001 or a GMP certificate, in verifiable form."@en ;
     skos:broader cond:accreditation-evidence-available ;
     ifm:substantiatedBy cred:quality-accreditation-certificate .
 
@@ -1038,7 +1038,7 @@ cond:accreditation-verified
     skos:inScheme scheme:ifm-conditions ;
     skos:topConceptOf scheme:ifm-conditions ;
     skos:prefLabel "Conformity evidence verified"@en ;
-    skos:definition "The relying party has evaluated presented conformity evidence and established, under the verification and acceptance policy that applies to the interaction, that the required certification is present and current and that its issuer is recognised for it (for a certification body, through its accreditation). Checking a signature is one input to that conclusion and does not reach it alone. The identifier is kept for stability."@en .
+    skos:definition "The relying party has evaluated presented conformity evidence and established, under the verification and acceptance policy that applies to the interaction, that the required certification is present and current and that its issuer is recognised for it (for a certification body, through its accreditation). Checking a signature is one input to that conclusion and does not reach it alone."@en .
 
 cond:age-threshold-established
     a ifm:FactCondition, skos:Concept ;
@@ -1808,7 +1808,7 @@ uc:qualification-verification
 uc:accreditation-verification
     a ifm:UseCasePattern, ifm:ComposableElement ;
     rdfs:label "Conformity evidence verification"@en ;
-    dct:description "A relying party evaluates an organisation's presented conformity evidence and establishes, under the policy that applies to the interaction, that the required certification is present and current and its issuer recognised. The identifier is kept for stability."@en ;
+    dct:description "A relying party evaluates an organisation's presented conformity evidence and establishes, under the policy that applies to the interaction, that the required certification is present and current and its issuer recognised."@en ;
     ifm:appliesToSector sector:ISIC-2100, sector:ISIC-3030 ;
     ifm:primaryFunction func:audit-and-assurance ;
     ifm:realisesStage stage:procure-to-pay-check-accreditations ;
@@ -2206,9 +2206,10 @@ flow:supplier-qualification-pharma
     ifm:realisesUseCase uc:accreditation-verification, uc:supplier-qualification ;
     ifm:sectorContext sector:ISIC-2100 ;
     ifm:jurisdiction "CH" ;
-    ifm:participation part:supplier-qualification-pharma-holder-supplier, part:supplier-qualification-pharma-verifier, part:supplier-qualification-pharma-relying-party, part:supplier-qualification-pharma-issuer-buyer, part:supplier-qualification-pharma-holder-buyer, part:supplier-qualification-pharma-trust-anchor ;
-    ifm:costValueAsymmetry "true"^^xsd:boolean ;
-    ifm:maturity ifm:Exploratory .
+    ifm:participation part:supplier-qualification-pharma-holder-supplier, part:supplier-qualification-pharma-verifier, part:supplier-qualification-pharma-relying-party, part:supplier-qualification-pharma-issuer-buyer, part:supplier-qualification-pharma-holder-buyer ;
+    ifm:costValueAsymmetry "false"^^xsd:boolean ;
+    ifm:maturity ifm:Exploratory ;
+    skos:scopeNote "The GMP certificate the supplier presents is issued by the competent authority, Swissmedic, after an inspection, not by an accredited certification body, so no accreditation body takes the trust anchor role here; the buying organisation recognises the certificate by its issuing authority under the Therapeutic Products Act. Issuance of the certificate is a flow outside this repository. Recognition criteria differ from the aerospace flow."@en .
 
 flow:supplier-qualification-aerospace
     a ifm:Flow ;
@@ -2708,15 +2709,6 @@ part:supplier-qualification-pharma-holder-buyer
     ifm:gainsValue "direct" ;
     ifm:holdsCredential cred:supplier-qualification-record .
 
-part:supplier-qualification-pharma-trust-anchor
-    a ifm:Participation ;
-    ifm:inFlow flow:supplier-qualification-pharma ;
-    ifm:trustRole role:trust-anchor ;
-    ifm:party "Competent authority (Swissmedic)"@en ;
-    ifm:bearsCost "true"^^xsd:boolean ;
-    ifm:gainsValue "indirect" ;
-    skos:scopeNote "GMP certificates are issued by the competent authority after an inspection, not by an accredited certification body; the buying organisation recognises them by their issuing authority. Recognition criteria differ from the aerospace flow."@en .
-
 part:supplier-qualification-aerospace-holder-supplier
     a ifm:Participation ;
     ifm:inFlow flow:supplier-qualification-aerospace ;
@@ -2856,7 +2848,7 @@ cred:quality-accreditation-certificate
     skos:inScheme scheme:ifm-credential-types ;
     skos:topConceptOf scheme:ifm-credential-types ;
     skos:prefLabel "Certificate of conformity"@en ;
-    skos:definition "A certificate that an organisation meets a standard, such as ISO 9001 from an accredited certification body or a GMP certificate from a competent authority. The identifier is kept for stability."@en ;
+    skos:definition "A certificate that an organisation meets a standard, such as ISO 9001 from an accredited certification body or a GMP certificate from a competent authority."@en ;
     ifm:substantiates cond:supplier-accreditation-held ;
     ifm:credentialFormat "W3C VCDM 2.0" ;
     ifm:semanticModel "UNTP Digital Conformity Credential" ;

@@ -52,7 +52,6 @@ supplier-qualification-pharma,verifier,verifier,Buying organisation,no,none,Chec
 supplier-qualification-pharma,relying-party,relying-party,Buying organisation,no,direct,
 supplier-qualification-pharma,issuer-buyer,issuer,Buying organisation,yes,direct,Records its own qualification decision in verifiable form so that an auditor can check it later.
 supplier-qualification-pharma,holder-buyer,holder,Buying organisation,no,direct,
-supplier-qualification-pharma,trust-anchor,trust-anchor,Competent authority (Swissmedic),yes,indirect,"GMP certificates are issued by the competent authority after an inspection, not by an accredited certification body; the buying organisation recognises them by their issuing authority. Recognition criteria differ from the aerospace flow."
 supplier-qualification-aerospace,holder-supplier,holder,Supplier,no,direct,
 supplier-qualification-aerospace,verifier,verifier,Buying organisation,no,none,Checks the quality certificates the supplier presents.
 supplier-qualification-aerospace,relying-party,relying-party,Buying organisation,no,direct,
