@@ -481,9 +481,14 @@
       "skos:notation": {
         "@value": "I"
       },
-      "skos:narrower": {
-        "@id": "sector:ISIC-56"
-      },
+      "skos:narrower": [
+        {
+          "@id": "sector:ISIC-55"
+        },
+        {
+          "@id": "sector:ISIC-56"
+        }
+      ],
       "ifm:naceRev21Code": {
         "@value": "I"
       },
@@ -536,9 +541,14 @@
       "skos:notation": {
         "@value": "K"
       },
-      "skos:narrower": {
-        "@id": "sector:ISIC-62"
-      },
+      "skos:narrower": [
+        {
+          "@id": "sector:ISIC-61"
+        },
+        {
+          "@id": "sector:ISIC-62"
+        }
+      ],
       "ifm:naceRev21Code": {
         "@value": "K"
       },
@@ -1008,6 +1018,36 @@
       }
     },
     {
+      "@id": "sector:ISIC-55",
+      "@type": [
+        "ifm:Sector",
+        "skos:Concept"
+      ],
+      "skos:inScheme": {
+        "@id": "scheme:isic-rev5"
+      },
+      "skos:prefLabel": {
+        "@value": "Accommodation",
+        "@language": "en"
+      },
+      "skos:notation": {
+        "@value": "55"
+      },
+      "skos:broader": {
+        "@id": "sector:ISIC-I"
+      },
+      "ifm:naceRev21Code": {
+        "@value": "55"
+      },
+      "ifm:codeStatus": {
+        "@value": "provisional"
+      },
+      "skos:scopeNote": {
+        "@value": "Title not yet checked against the ISIC Rev. 5 publication. NACE alignment asserted: the division is in the NOGA 2025 subset used to cross-check.",
+        "@language": "en"
+      }
+    },
+    {
       "@id": "sector:ISIC-56",
       "@type": [
         "ifm:Sector",
@@ -1058,6 +1098,36 @@
       },
       "ifm:codeStatus": {
         "@value": "verified"
+      }
+    },
+    {
+      "@id": "sector:ISIC-61",
+      "@type": [
+        "ifm:Sector",
+        "skos:Concept"
+      ],
+      "skos:inScheme": {
+        "@id": "scheme:isic-rev5"
+      },
+      "skos:prefLabel": {
+        "@value": "Telecommunications",
+        "@language": "en"
+      },
+      "skos:notation": {
+        "@value": "61"
+      },
+      "skos:broader": {
+        "@id": "sector:ISIC-K"
+      },
+      "ifm:naceRev21Code": {
+        "@value": "61"
+      },
+      "ifm:codeStatus": {
+        "@value": "provisional"
+      },
+      "skos:scopeNote": {
+        "@value": "Title not yet checked against the ISIC Rev. 5 publication; NOGA 2025 spells it Telecommunication. NACE alignment asserted: the division is in the NOGA 2025 subset used to cross-check.",
+        "@language": "en"
       }
     },
     {
@@ -3255,6 +3325,48 @@
       }
     },
     {
+      "@id": "cond:restricted-sale-permitted",
+      "@type": [
+        "ifm:OutcomeCondition",
+        "skos:Concept"
+      ],
+      "skos:inScheme": {
+        "@id": "scheme:ifm-conditions"
+      },
+      "skos:topConceptOf": {
+        "@id": "scheme:ifm-conditions"
+      },
+      "skos:prefLabel": {
+        "@value": "Restricted sale permitted",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "The seller has established that the statutory conditions for supplying an age-restricted product to the subject are met, so the sale may go ahead. Which age threshold applies, and whether a channel such as a vending machine is permitted at all, follow from the product, the jurisdiction and any stricter rule of the seller's own. The decision is the seller's, taken on the established threshold; it is not attested by a credential.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "cond:statutory-identification-recorded",
+      "@type": [
+        "ifm:OutcomeCondition",
+        "skos:Concept"
+      ],
+      "skos:inScheme": {
+        "@id": "scheme:ifm-conditions"
+      },
+      "skos:topConceptOf": {
+        "@id": "scheme:ifm-conditions"
+      },
+      "skos:prefLabel": {
+        "@value": "Statutory identification recorded",
+        "@language": "en"
+      },
+      "skos:definition": {
+        "@value": "The obligated party has identified the subject and recorded the identification data a statute requires it to keep, such as a guest registration or a subscriber record. Which data are recorded, from which documents, and for how long they are kept is set by the statute that imposes the duty, not by the evidence presented.",
+        "@language": "en"
+      }
+    },
+    {
       "@id": "srole:subject",
       "@type": [
         "ifm:SubjectRole",
@@ -3545,6 +3657,38 @@
       },
       "ifm:subjectRole": {
         "@id": "srole:organisation"
+      }
+    },
+    {
+      "@id": "req:age-restricted-sale-age",
+      "@type": [
+        "ifm:Requirement"
+      ],
+      "ifm:condition": {
+        "@id": "cond:age-threshold-established"
+      },
+      "ifm:subjectRole": {
+        "@id": "srole:subject"
+      },
+      "skos:scopeNote": {
+        "@value": "The threshold the product requires. A threshold at least as strict also meets it; neither the date of birth nor the subject's identity is needed.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "req:statutory-identification-recording-identity",
+      "@type": [
+        "ifm:Requirement"
+      ],
+      "ifm:condition": {
+        "@id": "cond:identity-verified"
+      },
+      "ifm:subjectRole": {
+        "@id": "srole:subject"
+      },
+      "skos:scopeNote": {
+        "@value": "The statute sets the assurance level and the accepted identity documents. Whether a presentation of an electronic identity meets a duty phrased in terms of an identity document is a question for that statute, not for the pattern.",
+        "@language": "en"
       }
     },
     {
@@ -3905,6 +4049,38 @@
       "skos:scopeNote": {
         "@value": "The e-ID carries the date of birth, so it is one source of age evidence; an age attestation for a suitable threshold is another.",
         "@language": "en"
+      }
+    },
+    {
+      "@id": "prov:age-restricted-sale-sale",
+      "@type": [
+        "ifm:Provision"
+      ],
+      "ifm:condition": {
+        "@id": "cond:restricted-sale-permitted"
+      },
+      "ifm:principalOutcome": {
+        "@value": "true",
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+      },
+      "ifm:subjectRole": {
+        "@id": "srole:subject"
+      }
+    },
+    {
+      "@id": "prov:statutory-identification-recording-record",
+      "@type": [
+        "ifm:Provision"
+      ],
+      "ifm:condition": {
+        "@id": "cond:statutory-identification-recorded"
+      },
+      "ifm:principalOutcome": {
+        "@value": "true",
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+      },
+      "ifm:subjectRole": {
+        "@id": "srole:subject"
       }
     },
     {
@@ -5228,6 +5404,9 @@
           "@id": "uc:public-service-access"
         },
         {
+          "@id": "uc:statutory-identification-recording"
+        },
+        {
           "@id": "uc:tertiary-admission"
         }
       ],
@@ -5500,6 +5679,9 @@
       },
       "ifm:provides": {
         "@id": "prov:age-threshold-verification-age"
+      },
+      "ifm:enables": {
+        "@id": "uc:age-restricted-sale"
       },
       "ifm:realisedBy": [
         {
@@ -6321,6 +6503,155 @@
       },
       "ifm:changeMode": {
         "@id": "ifm:Change"
+      }
+    },
+    {
+      "@id": "uc:age-restricted-sale",
+      "@type": [
+        "ifm:UseCasePattern",
+        "ifm:ComposableElement"
+      ],
+      "rdfs:label": {
+        "@value": "Age-restricted sale",
+        "@language": "en"
+      },
+      "dct:description": {
+        "@value": "A seller supplies a product whose sale is restricted by age, once the subject has been established to satisfy the threshold the product requires.",
+        "@language": "en"
+      },
+      "ifm:appliesToSector": [
+        {
+          "@id": "sector:ISIC-47"
+        },
+        {
+          "@id": "sector:ISIC-56"
+        }
+      ],
+      "ifm:primaryFunction": {
+        "@id": "func:regulatory-compliance"
+      },
+      "ifm:executesFunction": {
+        "@id": "func:service-delivery"
+      },
+      "ifm:sectionScope": {
+        "@id": "ifm:CrossSection"
+      },
+      "ifm:divisionScope": {
+        "@id": "ifm:CrossDivision"
+      },
+      "ifm:classScope": {
+        "@id": "ifm:CrossClass"
+      },
+      "ifm:requires": {
+        "@id": "req:age-restricted-sale-age"
+      },
+      "ifm:provides": {
+        "@id": "prov:age-restricted-sale-sale"
+      },
+      "ifm:valueDriver": [
+        {
+          "@id": "driver:compliance-assurance"
+        },
+        {
+          "@id": "driver:friction-reduction"
+        },
+        {
+          "@id": "driver:reach-and-inclusion"
+        }
+      ],
+      "ifm:reducesRelianceOn": [
+        {
+          "@id": "prior:in-person-check"
+        },
+        {
+          "@id": "prior:self-declaration"
+        }
+      ],
+      "ifm:transformationMode": {
+        "@id": "mode:optimise"
+      },
+      "ifm:changeMode": {
+        "@id": "ifm:Run"
+      },
+      "skos:scopeNote": {
+        "@value": "Composes onto age-threshold-verification and leaves the threshold to the interaction. In Switzerland it is 16 for beer and wine (LMG Art. 14 para. 1) and 18 for spirits (AlkG Art. 41 para. 1 let. i) and tobacco products (TabPG Art. 23 para. 1); tobacco products may be sold from vending machines only where minors have no access to them (TabPG Art. 23 para. 3). A flow in which the age credential is issued within the same interaction realises its issuance and age-threshold-verification as earlier steps.",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "uc:statutory-identification-recording",
+      "@type": [
+        "ifm:UseCasePattern",
+        "ifm:ComposableElement"
+      ],
+      "rdfs:label": {
+        "@value": "Statutory identification recording",
+        "@language": "en"
+      },
+      "dct:description": {
+        "@value": "An organisation under a statutory identification duty identifies a subject whose identity has been established and records the identification data the statute requires it to keep.",
+        "@language": "en"
+      },
+      "ifm:appliesToSector": [
+        {
+          "@id": "sector:ISIC-55"
+        },
+        {
+          "@id": "sector:ISIC-61"
+        }
+      ],
+      "ifm:primaryFunction": {
+        "@id": "func:regulatory-compliance"
+      },
+      "ifm:executesFunction": {
+        "@id": "func:records-management"
+      },
+      "ifm:sectionScope": {
+        "@id": "ifm:CrossSection"
+      },
+      "ifm:divisionScope": {
+        "@id": "ifm:CrossDivision"
+      },
+      "ifm:classScope": {
+        "@id": "ifm:CrossClass"
+      },
+      "ifm:requires": {
+        "@id": "req:statutory-identification-recording-identity"
+      },
+      "ifm:provides": {
+        "@id": "prov:statutory-identification-recording-record"
+      },
+      "ifm:valueDriver": [
+        {
+          "@id": "driver:compliance-assurance"
+        },
+        {
+          "@id": "driver:data-quality"
+        },
+        {
+          "@id": "driver:friction-reduction"
+        }
+      ],
+      "ifm:reducesRelianceOn": [
+        {
+          "@id": "prior:paper-document"
+        },
+        {
+          "@id": "prior:pdf-attachment"
+        },
+        {
+          "@id": "prior:in-person-check"
+        }
+      ],
+      "ifm:transformationMode": {
+        "@id": "mode:optimise"
+      },
+      "ifm:changeMode": {
+        "@id": "ifm:Run"
+      },
+      "skos:scopeNote": {
+        "@value": "One pattern for duties that differ in sector, legal basis and record, because the transformation and the interface are the same. Examples: the registration of foreign guests by commercial accommodation providers (AIG Art. 16, VZAE Art. 18 para. 1) and the identification of mobile subscribers by telecommunications service providers (VÜPF Art. 20 and 20a; retention under BÜPF Art. 21 para. 2). Distinct from due-diligence-onboarding: the outcome is a record kept for an authority, not a relationship.",
+        "@language": "en"
       }
     },
     {
@@ -9582,6 +9913,9 @@
         },
         {
           "@id": "req:public-service-access-identity"
+        },
+        {
+          "@id": "req:statutory-identification-recording-identity"
         }
       ]
     },
@@ -9600,6 +9934,12 @@
       "@id": "prov:accreditation-verification-accreditation",
       "ifm:satisfies": {
         "@id": "req:supplier-qualification-accreditation"
+      }
+    },
+    {
+      "@id": "prov:age-threshold-verification-age",
+      "ifm:satisfies": {
+        "@id": "req:age-restricted-sale-age"
       }
     },
     {

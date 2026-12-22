@@ -18,3 +18,5 @@ employment-engagement,qualification,qualification-verified,subject,,,
 patient-record-matching,identity,identity-verified,subject,,,
 public-service-access,identity,identity-verified,subject,,,
 supplier-qualification,accreditation,accreditation-verified,organisation,,,
+age-restricted-sale,age,age-threshold-established,subject,,,The threshold the product requires. A threshold at least as strict also meets it; neither the date of birth nor the subject's identity is needed.
+statutory-identification-recording,identity,identity-verified,subject,,,"The statute sets the assurance level and the accepted identity documents. Whether a presentation of an electronic identity meets a duty phrased in terms of an identity document is a question for that statute, not for the pattern."

@@ -33,3 +33,7 @@ supplier-qualification,product-compliance,supporting
 supplier-qualification,quality-assurance,supporting
 supplier-qualification,supply-chain-traceability,supporting
 supplier-qualification,regulatory-compliance,supporting
+age-restricted-sale,regulatory-compliance,primary
+age-restricted-sale,service-delivery,supporting
+statutory-identification-recording,regulatory-compliance,primary
+statutory-identification-recording,records-management,supporting

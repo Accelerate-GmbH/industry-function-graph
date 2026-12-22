@@ -30,3 +30,7 @@ patient-record-matching,ISIC-8610
 public-service-access,ISIC-8411
 supplier-qualification,ISIC-2100
 supplier-qualification,ISIC-3030
+age-restricted-sale,ISIC-47
+age-restricted-sale,ISIC-56
+statutory-identification-recording,ISIC-55
+statutory-identification-recording,ISIC-61

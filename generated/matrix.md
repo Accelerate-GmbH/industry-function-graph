@@ -6,9 +6,9 @@ Rows are ISIC Rev. 5 sections, columns are business functions. `#` marks a use c
 | Sector | Identity proofing | Relationship onboarding | Identity lifecycle management | Eligibility verification | Access management | Certification and attestation | Regulatory compliance | Sourcing and procurement | Supply chain traceability | Human capital management | Request and complaint handling | Service delivery | Records management | Contracting and signing | Quality assurance | Audit and assurance | Product compliance | Entitlement administration |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | **C** Manufacturing |  |  |  | # |  |  | . | # | . | # |  |  |  | . | . | # | . |  |
-| **G** Wholesale and retail trade | # |  |  | # |  |  | . |  |  |  |  |  |  |  |  |  |  |  |
-| **I** Accommodation and food service activities | # |  |  | # |  |  | . |  |  |  |  |  |  |  |  |  |  |  |
-| **K** Telecommunications, computer programming, consultancy, computing infrastructure, and other information service activities |  |  |  |  |  |  |  |  |  | # |  |  |  | . |  |  |  |  |
+| **G** Wholesale and retail trade | # |  |  | # |  |  | #. |  |  |  |  | . |  |  |  |  |  |  |
+| **I** Accommodation and food service activities | # |  |  | # |  |  | ##. |  |  |  |  | . | . |  |  |  |  |  |
+| **K** Telecommunications, computer programming, consultancy, computing infrastructure, and other information service activities |  |  |  |  |  |  | # |  |  | # |  |  | . | . |  |  |  |  |
 | **L** Financial and insurance activities | # | # | ##. |  | . |  | #.. |  |  | # | . |  |  | . |  |  |  |  |
 | **P** Public administration and defence; compulsory social security | #. |  |  |  | # | # | . |  |  |  |  | . | . |  |  |  |  | . |
 | **Q** Education | # | # |  | # |  | # |  |  |  | # |  |  | .. | . |  |  |  |  |
@@ -23,10 +23,10 @@ Keeping functions independent of sectors makes this visible: a function that app
 - **Eligibility verification** — 4 sections (C, G, I, Q)
 - **Access management** — 2 sections (L, P)
 - **Certification and attestation** — 2 sections (P, Q)
-- **Regulatory compliance** — 5 sections (C, G, I, L, P)
+- **Regulatory compliance** — 6 sections (C, G, I, K, L, P)
 - **Human capital management** — 5 sections (C, K, L, Q, R)
-- **Service delivery** — 2 sections (P, R)
-- **Records management** — 3 sections (P, Q, R)
+- **Service delivery** — 4 sections (G, I, P, R)
+- **Records management** — 5 sections (I, K, P, Q, R)
 - **Contracting and signing** — 5 sections (C, K, L, Q, R)
 
 ## Use case patterns
@@ -51,7 +51,7 @@ A relying party evaluates presented identity evidence and establishes the subjec
 
 - Requires: Identity evidence available (subject)
 - Provides: **Identity verified (subject)**
-- Enables: Re-identification for credential recovery, Onboarding with regulatory due diligence, Education qualification issuance, Employment engagement, Re-identification at a change of legal capacity, Patient record matching, Public service access, Tertiary admission
+- Enables: Re-identification for credential recovery, Onboarding with regulatory due diligence, Education qualification issuance, Employment engagement, Re-identification at a change of legal capacity, Patient record matching, Public service access, Statutory identification recording, Tertiary admission
 - Primary function: Identity proofing
 - Applies in: 6419 Other monetary intermediation, 8411 General public administration activities, 8531 General secondary education, 8540 Tertiary education, 8610 Hospital activities, 4711 Non-specialized retail sale with food, beverages or tobacco predominating, 5610 Restaurants and mobile food service activities · cross-section · cross-division · cross-class
 - Realises stage: Order to cash — Establish who the customer is, Hire to retire — Establish who the candidate is
@@ -87,6 +87,7 @@ A relying party establishes that the subject satisfies a stated age threshold, w
 
 - Requires: Age evidence available (subject)
 - Provides: **Age threshold established (subject)**
+- Enables: Age-restricted sale
 - Primary function: Eligibility verification
 - Supporting functions: Regulatory compliance
 - Applies in: 4711 Non-specialized retail sale with food, beverages or tobacco predominating, 5610 Restaurants and mobile food service activities · cross-section · cross-division · cross-class
@@ -206,6 +207,28 @@ A buying organisation decides, on verified conformity evidence and its own crite
 - Applies in: 2100 Manufacture of pharmaceuticals, medicinal chemical and botanical products, 3030 Manufacture of air and spacecraft and related machinery · single section · cross-division · cross-class
 - Realises stage: Procure to pay — Source and qualify
 - Realised by: Aerospace supplier qualification, Pharmaceutical supplier qualification
+
+### Age-restricted sale
+
+A seller supplies a product whose sale is restricted by age, once the subject has been established to satisfy the threshold the product requires.
+
+- Requires: Age threshold established (subject)
+- Provides: **Restricted sale permitted (subject)**
+- Primary function: Regulatory compliance
+- Supporting functions: Service delivery
+- Applies in: 47 Retail trade, 56 Food and beverage service activities · cross-section · cross-division · cross-class
+- Realised by: no flow yet
+
+### Statutory identification recording
+
+An organisation under a statutory identification duty identifies a subject whose identity has been established and records the identification data the statute requires it to keep.
+
+- Requires: Identity verified (subject)
+- Provides: **Statutory identification recorded (subject)**
+- Primary function: Regulatory compliance
+- Supporting functions: Records management
+- Applies in: 55 Accommodation, 61 Telecommunications · cross-section · cross-division · cross-class
+- Realised by: no flow yet
 
 
 ## Flows (real implementations)

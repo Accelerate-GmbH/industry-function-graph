@@ -1,6 +1,6 @@
 # Industry-Function Mapping - generated knowledge graph.
 # DO NOT EDIT: regenerate with `python3 build/build.py` from data/*.csv.
-# 15 use cases, 42 sector concepts, 28 function concepts.
+# 17 use cases, 44 sector concepts, 28 function concepts.
 # SPDX-License-Identifier: CC-BY-4.0
 
 @prefix ifm: <https://didas-swiss.github.io/industry-function-graph/ontology#> .
@@ -193,7 +193,7 @@ sector:ISIC-I
     skos:topConceptOf scheme:isic-rev5 ;
     skos:prefLabel "Accommodation and food service activities"@en ;
     skos:notation "I" ;
-    skos:narrower sector:ISIC-56 ;
+    skos:narrower sector:ISIC-55, sector:ISIC-56 ;
     ifm:naceRev21Code "I" ;
     ifm:codeStatus "verified" .
 
@@ -212,7 +212,7 @@ sector:ISIC-K
     skos:topConceptOf scheme:isic-rev5 ;
     skos:prefLabel "Telecommunications, computer programming, consultancy, computing infrastructure, and other information service activities"@en ;
     skos:notation "K" ;
-    skos:narrower sector:ISIC-62 ;
+    skos:narrower sector:ISIC-61, sector:ISIC-62 ;
     ifm:naceRev21Code "K" ;
     ifm:codeStatus "verified" .
 
@@ -373,6 +373,16 @@ sector:ISIC-4711
     skos:broader sector:ISIC-47 ;
     ifm:codeStatus "verified" .
 
+sector:ISIC-55
+    a ifm:Sector, skos:Concept ;
+    skos:inScheme scheme:isic-rev5 ;
+    skos:prefLabel "Accommodation"@en ;
+    skos:notation "55" ;
+    skos:broader sector:ISIC-I ;
+    ifm:naceRev21Code "55" ;
+    ifm:codeStatus "provisional" ;
+    skos:scopeNote "Title not yet checked against the ISIC Rev. 5 publication. NACE alignment asserted: the division is in the NOGA 2025 subset used to cross-check."@en .
+
 sector:ISIC-56
     a ifm:Sector, skos:Concept ;
     skos:inScheme scheme:isic-rev5 ;
@@ -390,6 +400,16 @@ sector:ISIC-5610
     skos:notation "5610" ;
     skos:broader sector:ISIC-56 ;
     ifm:codeStatus "verified" .
+
+sector:ISIC-61
+    a ifm:Sector, skos:Concept ;
+    skos:inScheme scheme:isic-rev5 ;
+    skos:prefLabel "Telecommunications"@en ;
+    skos:notation "61" ;
+    skos:broader sector:ISIC-K ;
+    ifm:naceRev21Code "61" ;
+    ifm:codeStatus "provisional" ;
+    skos:scopeNote "Title not yet checked against the ISIC Rev. 5 publication; NOGA 2025 spells it Telecommunication. NACE alignment asserted: the division is in the NOGA 2025 subset used to cross-check."@en .
 
 sector:ISIC-62
     a ifm:Sector, skos:Concept ;
@@ -1111,6 +1131,20 @@ cond:age-evidence-available
     skos:definition "Evidence from which a stated age threshold follows can be presented and checked: an age attestation for a threshold at least as strict as the one required, or a credential carrying the date of birth. The relying party checks that the evidence is bound to the person presenting it, is current and meets the assurance the interaction needs. Says nothing about the subject's identity."@en ;
     ifm:substantiatedBy cred:eid-credential .
 
+cond:restricted-sale-permitted
+    a ifm:OutcomeCondition, skos:Concept ;
+    skos:inScheme scheme:ifm-conditions ;
+    skos:topConceptOf scheme:ifm-conditions ;
+    skos:prefLabel "Restricted sale permitted"@en ;
+    skos:definition "The seller has established that the statutory conditions for supplying an age-restricted product to the subject are met, so the sale may go ahead. Which age threshold applies, and whether a channel such as a vending machine is permitted at all, follow from the product, the jurisdiction and any stricter rule of the seller's own. The decision is the seller's, taken on the established threshold; it is not attested by a credential."@en .
+
+cond:statutory-identification-recorded
+    a ifm:OutcomeCondition, skos:Concept ;
+    skos:inScheme scheme:ifm-conditions ;
+    skos:topConceptOf scheme:ifm-conditions ;
+    skos:prefLabel "Statutory identification recorded"@en ;
+    skos:definition "The obligated party has identified the subject and recorded the identification data a statute requires it to keep, such as a guest registration or a subscriber record. Which data are recorded, from which documents, and for how long they are kept is set by the statute that imposes the duty, not by the evidence presented."@en .
+
 ######################################################################
 # Interface - Subject roles
 ######################################################################
@@ -1233,6 +1267,18 @@ req:supplier-qualification-accreditation
     a ifm:Requirement ;
     ifm:condition cond:accreditation-verified ;
     ifm:subjectRole srole:organisation .
+
+req:age-restricted-sale-age
+    a ifm:Requirement ;
+    ifm:condition cond:age-threshold-established ;
+    ifm:subjectRole srole:subject ;
+    skos:scopeNote "The threshold the product requires. A threshold at least as strict also meets it; neither the date of birth nor the subject's identity is needed."@en .
+
+req:statutory-identification-recording-identity
+    a ifm:Requirement ;
+    ifm:condition cond:identity-verified ;
+    ifm:subjectRole srole:subject ;
+    skos:scopeNote "The statute sets the assurance level and the accepted identity documents. Whether a presentation of an electronic identity meets a duty phrased in terms of an identity document is a question for that statute, not for the pattern."@en .
 
 prov:eid-issuance-eid
     a ifm:Provision ;
@@ -1369,6 +1415,18 @@ prov:eid-issuance-date-of-birth
     ifm:subjectRole srole:subject ;
     ifm:evidenceType cred:eid-credential ;
     skos:scopeNote "The e-ID carries the date of birth, so it is one source of age evidence; an age attestation for a suitable threshold is another."@en .
+
+prov:age-restricted-sale-sale
+    a ifm:Provision ;
+    ifm:condition cond:restricted-sale-permitted ;
+    ifm:principalOutcome "true"^^xsd:boolean ;
+    ifm:subjectRole srole:subject .
+
+prov:statutory-identification-recording-record
+    a ifm:Provision ;
+    ifm:condition cond:statutory-identification-recorded ;
+    ifm:principalOutcome "true"^^xsd:boolean ;
+    ifm:subjectRole srole:subject .
 
 req:stage-order-to-cash-establish-relationship-identity-verified
     a ifm:Requirement ;
@@ -1778,7 +1836,7 @@ uc:identity-verification
     ifm:classScope ifm:CrossClass ;
     ifm:requires req:identity-verification-identity-evidence ;
     ifm:provides prov:identity-verification-identity ;
-    ifm:enables uc:credential-recovery-reidentification, uc:due-diligence-onboarding, uc:education-qualification-issuance, uc:employment-engagement, uc:legal-capacity-reidentification, uc:patient-record-matching, uc:public-service-access, uc:tertiary-admission ;
+    ifm:enables uc:credential-recovery-reidentification, uc:due-diligence-onboarding, uc:education-qualification-issuance, uc:employment-engagement, uc:legal-capacity-reidentification, uc:patient-record-matching, uc:public-service-access, uc:statutory-identification-recording, uc:tertiary-admission ;
     ifm:realisedBy flow:banking-age-of-majority-ch, flow:banking-kyc-onboarding-ch, flow:banking-password-reset-ch, flow:education-efz-issuance-ch, flow:education-immatriculation-ch, flow:education-matura-issuance-ch, flow:egov-portal-ch, flow:eid-presentation-ch, flow:employment-onboarding-ch, flow:healthcare-admission-ch ;
     ifm:valueDriver driver:friction-reduction, driver:fraud-risk-reduction, driver:data-quality ;
     ifm:reducesRelianceOn prior:in-person-check, prior:notarised-copy ;
@@ -1836,6 +1894,7 @@ uc:age-threshold-verification
     ifm:classScope ifm:CrossClass ;
     ifm:requires req:age-threshold-verification-age-evidence ;
     ifm:provides prov:age-threshold-verification-age ;
+    ifm:enables uc:age-restricted-sale ;
     ifm:realisedBy flow:hospitality-age-check-ch, flow:retail-age-check-ch ;
     ifm:valueDriver driver:data-minimisation, driver:fraud-risk-reduction, driver:friction-reduction ;
     ifm:reducesRelianceOn prior:in-person-check ;
@@ -2029,6 +2088,42 @@ uc:supplier-qualification
     ifm:reducesRelianceOn prior:pdf-attachment, prior:self-declaration, prior:phone-or-email-check ;
     ifm:transformationMode mode:redesign ;
     ifm:changeMode ifm:Change .
+
+uc:age-restricted-sale
+    a ifm:UseCasePattern, ifm:ComposableElement ;
+    rdfs:label "Age-restricted sale"@en ;
+    dct:description "A seller supplies a product whose sale is restricted by age, once the subject has been established to satisfy the threshold the product requires."@en ;
+    ifm:appliesToSector sector:ISIC-47, sector:ISIC-56 ;
+    ifm:primaryFunction func:regulatory-compliance ;
+    ifm:executesFunction func:service-delivery ;
+    ifm:sectionScope ifm:CrossSection ;
+    ifm:divisionScope ifm:CrossDivision ;
+    ifm:classScope ifm:CrossClass ;
+    ifm:requires req:age-restricted-sale-age ;
+    ifm:provides prov:age-restricted-sale-sale ;
+    ifm:valueDriver driver:compliance-assurance, driver:friction-reduction, driver:reach-and-inclusion ;
+    ifm:reducesRelianceOn prior:in-person-check, prior:self-declaration ;
+    ifm:transformationMode mode:optimise ;
+    ifm:changeMode ifm:Run ;
+    skos:scopeNote "Composes onto age-threshold-verification and leaves the threshold to the interaction. In Switzerland it is 16 for beer and wine (LMG Art. 14 para. 1) and 18 for spirits (AlkG Art. 41 para. 1 let. i) and tobacco products (TabPG Art. 23 para. 1); tobacco products may be sold from vending machines only where minors have no access to them (TabPG Art. 23 para. 3). A flow in which the age credential is issued within the same interaction realises its issuance and age-threshold-verification as earlier steps."@en .
+
+uc:statutory-identification-recording
+    a ifm:UseCasePattern, ifm:ComposableElement ;
+    rdfs:label "Statutory identification recording"@en ;
+    dct:description "An organisation under a statutory identification duty identifies a subject whose identity has been established and records the identification data the statute requires it to keep."@en ;
+    ifm:appliesToSector sector:ISIC-55, sector:ISIC-61 ;
+    ifm:primaryFunction func:regulatory-compliance ;
+    ifm:executesFunction func:records-management ;
+    ifm:sectionScope ifm:CrossSection ;
+    ifm:divisionScope ifm:CrossDivision ;
+    ifm:classScope ifm:CrossClass ;
+    ifm:requires req:statutory-identification-recording-identity ;
+    ifm:provides prov:statutory-identification-recording-record ;
+    ifm:valueDriver driver:compliance-assurance, driver:data-quality, driver:friction-reduction ;
+    ifm:reducesRelianceOn prior:paper-document, prior:pdf-attachment, prior:in-person-check ;
+    ifm:transformationMode mode:optimise ;
+    ifm:changeMode ifm:Run ;
+    skos:scopeNote "One pattern for duties that differ in sector, legal basis and record, because the transformation and the interface are the same. Examples: the registration of foreign guests by commercial accommodation providers (AIG Art. 16, VZAE Art. 18 para. 1) and the identification of mobile subscribers by telecommunications service providers (VÜPF Art. 20 and 20a; retention under BÜPF Art. 21 para. 2). Distinct from due-diligence-onboarding: the outcome is a record kept for an authority, not a relationship."@en .
 
 ######################################################################
 # Realisation - Flows (real implementations)
@@ -3055,13 +3150,16 @@ prov:eid-issuance-date-of-birth
     ifm:satisfies req:age-threshold-verification-age-evidence .
 
 prov:identity-verification-identity
-    ifm:satisfies req:due-diligence-onboarding-identity, req:credential-recovery-reidentification-identity, req:legal-capacity-reidentification-identity, req:education-qualification-issuance-identity, req:tertiary-admission-identity, req:employment-engagement-identity, req:patient-record-matching-identity, req:public-service-access-identity .
+    ifm:satisfies req:due-diligence-onboarding-identity, req:credential-recovery-reidentification-identity, req:legal-capacity-reidentification-identity, req:education-qualification-issuance-identity, req:tertiary-admission-identity, req:employment-engagement-identity, req:patient-record-matching-identity, req:public-service-access-identity, req:statutory-identification-recording-identity .
 
 prov:qualification-verification-qualification
     ifm:satisfies req:tertiary-admission-qualification, req:employment-engagement-qualification .
 
 prov:accreditation-verification-accreditation
     ifm:satisfies req:supplier-qualification-accreditation .
+
+prov:age-threshold-verification-age
+    ifm:satisfies req:age-restricted-sale-age .
 
 prov:due-diligence-onboarding-relationship
     ifm:satisfies req:due-diligence-refresh-relationship, req:credential-recovery-reidentification-relationship, req:legal-capacity-reidentification-relationship .
