@@ -2105,7 +2105,7 @@ uc:age-restricted-sale
     ifm:reducesRelianceOn prior:in-person-check, prior:self-declaration ;
     ifm:transformationMode mode:optimise ;
     ifm:changeMode ifm:Run ;
-    skos:scopeNote "Composes onto age-threshold-verification and leaves the threshold to the interaction. In Switzerland it is 16 for beer and wine (LGV Art. 41 para. 1) and 18 for spirits (AlkG Art. 41 para. 1 let. i) and tobacco products (TabPG Art. 23 para. 1); tobacco products may be sold from vending machines only where minors have no access to them (TabPG Art. 23 para. 3). A flow in which the age credential is issued within the same interaction realises its issuance and age-threshold-verification as earlier steps."@en .
+    skos:scopeNote "Composes onto age-threshold-verification and leaves the threshold to the interaction. In Switzerland it is 16 for beer and wine (LMG Art. 14 para. 1) and 18 for spirits (AlkG Art. 41 para. 1 let. i) and tobacco products (TabPG Art. 23 para. 1); tobacco products may be sold from vending machines only where minors have no access to them (TabPG Art. 23 para. 3). A flow in which the age credential is issued within the same interaction realises its issuance and age-threshold-verification as earlier steps."@en .
 
 uc:statutory-identification-recording
     a ifm:UseCasePattern, ifm:ComposableElement ;
